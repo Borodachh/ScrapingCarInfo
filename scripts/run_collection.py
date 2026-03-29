@@ -9,6 +9,8 @@ from pathlib import Path
 
 import yaml
 
+from src.collectors.auto_ru import AutoRuCollector
+from src.collectors.avito import AvitoCollector
 from src.collectors.base import BaseCollector
 from src.collectors.nhtsa import NHTSACollector
 from src.collectors.otzovik import OtzovikCollector
@@ -24,6 +26,8 @@ ASYNC_COLLECTORS: dict[str, type[BaseCollector]] = {
     "nhtsa": NHTSACollector,
     "otzovik": OtzovikCollector,
     "telegram": TelegramCollector,
+    "avito": AvitoCollector,
+    "auto_ru": AutoRuCollector,
 }
 
 
