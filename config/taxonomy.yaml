@@ -1,0 +1,312 @@
+components:
+  ENGINE:
+    label: "Двигатель"
+    sub_components:
+      - turbocharger
+      - timing_chain
+      - timing_belt
+      - fuel_injectors
+      - fuel_pump
+      - oil_pump
+      - water_pump
+      - spark_plugs
+      - ignition_coils
+      - piston_rings
+      - valves
+      - camshaft
+      - crankshaft
+      - head_gasket
+      - engine_mount
+      - egr_valve
+      - throttle_body
+    synonyms:
+      ru: ["мотор", "движок", "двс", "движка", "турбина", "тнвд", "форсунка", "цепь грм", "ремень грм", "свечи", "катушка зажигания"]
+      en: ["engine", "motor", "turbo", "turbocharger"]
+
+  TRANSMISSION:
+    label: "КПП"
+    sub_components:
+      - clutch
+      - torque_converter
+      - gearbox
+      - dsg_mechatronic
+      - cvt_belt
+      - cvt_pulleys
+      - shift_solenoid
+      - transmission_mount
+      - flywheel
+      - dual_mass_flywheel
+    synonyms:
+      ru: ["коробка", "коробас", "кпп", "акпп", "мкпп", "вариатор", "робот", "дсг", "трансмиссия"]
+      en: ["transmission", "gearbox"]
+
+  SUSPENSION:
+    label: "Подвеска"
+    sub_components:
+      - shock_absorber
+      - strut
+      - spring
+      - control_arm
+      - ball_joint
+      - stabilizer_link
+      - stabilizer_bar
+      - wheel_bearing
+      - hub_assembly
+      - bushing
+      - subframe
+    synonyms:
+      ru: ["подвеска", "ходовка", "ходовая", "подвес"]
+      en: ["suspension"]
+
+  BRAKES:
+    label: "Тормоза"
+    sub_components:
+      - brake_pad
+      - brake_disc
+      - brake_caliper
+      - brake_hose
+      - master_cylinder
+      - abs_module
+      - handbrake
+      - brake_booster
+    synonyms:
+      ru: ["тормоза", "тормозная", "колодки", "диски тормозные"]
+      en: ["brakes", "brake"]
+
+  ELECTRICAL:
+    label: "Электрика"
+    sub_components:
+      - alternator
+      - starter
+      - battery
+      - wiring_harness
+      - fuse_box
+      - ecu
+      - sensors
+      - headlights
+      - taillights
+      - power_windows
+      - central_locking
+    synonyms:
+      ru: ["электрика", "электроника", "проводка", "блок управления"]
+      en: ["electrical", "electronics"]
+
+  BODY:
+    label: "Кузов"
+    sub_components:
+      - door
+      - hood
+      - trunk
+      - bumper
+      - fender
+      - windshield
+      - window
+      - mirror
+      - paint
+      - rust_corrosion
+      - seals
+    synonyms:
+      ru: ["кузов", "кузовщина", "жестянка"]
+      en: ["body", "bodywork"]
+
+  INTERIOR:
+    label: "Салон"
+    sub_components:
+      - seats
+      - dashboard
+      - steering_wheel
+      - infotainment
+      - instrument_cluster
+      - door_trim
+      - headliner
+    synonyms:
+      ru: ["салон", "интерьер", "торпеда", "панель приборов"]
+      en: ["interior", "cabin"]
+
+  COOLING:
+    label: "Охлаждение"
+    sub_components:
+      - radiator
+      - thermostat
+      - coolant_pump
+      - cooling_fan
+      - heater_core
+      - coolant_hose
+      - expansion_tank
+    synonyms:
+      ru: ["охлаждение", "радиатор", "антифриз", "система охлаждения"]
+      en: ["cooling"]
+
+  FUEL_SYSTEM:
+    label: "Топливная система"
+    sub_components:
+      - fuel_tank
+      - fuel_filter
+      - fuel_line
+      - fuel_rail
+      - high_pressure_pump
+      - low_pressure_pump
+      - fuel_cap
+    synonyms:
+      ru: ["топливная", "бензонасос", "тнвд", "форсунки", "топливная система"]
+      en: ["fuel system", "fuel"]
+
+  EXHAUST:
+    label: "Выхлоп"
+    sub_components:
+      - catalytic_converter
+      - dpf_filter
+      - muffler
+      - exhaust_manifold
+      - exhaust_pipe
+      - lambda_sensor
+      - turbo_exhaust
+    synonyms:
+      ru: ["выхлоп", "выпускная", "катализатор", "глушитель", "сажевый фильтр"]
+      en: ["exhaust"]
+
+  STEERING:
+    label: "Рулевое управление"
+    sub_components:
+      - power_steering_pump
+      - steering_rack
+      - tie_rod
+      - steering_column
+      - steering_knuckle
+      - electric_power_steering
+    synonyms:
+      ru: ["рулевое", "рулевая", "рейка", "гур", "эур", "руль"]
+      en: ["steering"]
+
+  CLIMATE:
+    label: "Климат"
+    sub_components:
+      - ac_compressor
+      - condenser
+      - evaporator
+      - blower_motor
+      - cabin_filter
+      - ac_lines
+      - heater_valve
+    synonyms:
+      ru: ["климат", "кондиционер", "кондей", "печка", "климат-контроль"]
+      en: ["climate", "hvac", "air conditioning"]
+
+  WHEELS_TIRES:
+    label: "Колёса и шины"
+    sub_components:
+      - tire
+      - wheel_rim
+      - tpms_sensor
+      - lug_nut
+      - wheel_stud
+    synonyms:
+      ru: ["колёса", "шины", "резина", "диски колёсные"]
+      en: ["wheels", "tires"]
+
+  OTHER:
+    label: "Прочее"
+    sub_components: []
+    synonyms:
+      ru: ["прочее"]
+      en: ["other"]
+
+failure_types:
+  - WEAR
+  - BREAKAGE
+  - LEAK
+  - ELECTRICAL_FAULT
+  - CORROSION
+  - MANUFACTURING_DEFECT
+  - SOFTWARE_BUG
+  - NOISE
+  - VIBRATION
+  - OTHER
+
+severity_levels:
+  - LOW
+  - MEDIUM
+  - HIGH
+  - CRITICAL
+
+warranty_periods:
+  Hyundai: { months: 60, mileage_km: 150000 }
+  Kia: { months: 60, mileage_km: 150000 }
+  Toyota: { months: 36, mileage_km: 100000 }
+  Lexus: { months: 48, mileage_km: 100000 }
+  Volkswagen: { months: 24, mileage_km: 100000 }
+  Skoda: { months: 24, mileage_km: 100000 }
+  BMW: { months: 24, mileage_km: 100000 }
+  Mercedes-Benz: { months: 24, mileage_km: 100000 }
+  Audi: { months: 24, mileage_km: 100000 }
+  Nissan: { months: 36, mileage_km: 100000 }
+  Honda: { months: 36, mileage_km: 100000 }
+  Mazda: { months: 36, mileage_km: 100000 }
+  Ford: { months: 36, mileage_km: 100000 }
+  Chevrolet: { months: 36, mileage_km: 100000 }
+  Renault: { months: 36, mileage_km: 100000 }
+  Mitsubishi: { months: 36, mileage_km: 100000 }
+  Subaru: { months: 36, mileage_km: 100000 }
+  Suzuki: { months: 36, mileage_km: 100000 }
+  Peugeot: { months: 24, mileage_km: 100000 }
+  Citroen: { months: 24, mileage_km: 100000 }
+  Lada: { months: 36, mileage_km: 100000 }
+  Geely: { months: 36, mileage_km: 100000 }
+  Chery: { months: 36, mileage_km: 100000 }
+  Haval: { months: 36, mileage_km: 150000 }
+  Changan: { months: 36, mileage_km: 100000 }
+  Omoda: { months: 60, mileage_km: 150000 }
+  Exeed: { months: 60, mileage_km: 150000 }
+
+transmission_mapping:
+  ru:
+    "механика": "MT"
+    "механическая": "MT"
+    "мкпп": "MT"
+    "автомат": "AT"
+    "автоматическая": "AT"
+    "акпп": "AT"
+    "вариатор": "CVT"
+    "робот": "ROBOT"
+    "amt": "AMT"
+    "дсг": "DSG"
+    "dsg": "DSG"
+
+engine_fuel_mapping:
+  ru:
+    "бензин": "PETROL"
+    "бензиновый": "PETROL"
+    "дизель": "DIESEL"
+    "дизельный": "DIESEL"
+    "гибрид": "HYBRID"
+    "гибридный": "HYBRID"
+    "электро": "ELECTRIC"
+    "электрический": "ELECTRIC"
+    "электромобиль": "ELECTRIC"
+
+brand_normalization:
+  "хендай": "Hyundai"
+  "хёндай": "Hyundai"
+  "хюндай": "Hyundai"
+  "киа": "Kia"
+  "тойота": "Toyota"
+  "лексус": "Lexus"
+  "фольксваген": "Volkswagen"
+  "шкода": "Skoda"
+  "бмв": "BMW"
+  "мерседес": "Mercedes-Benz"
+  "ауди": "Audi"
+  "ниссан": "Nissan"
+  "хонда": "Honda"
+  "мазда": "Mazda"
+  "форд": "Ford"
+  "шевроле": "Chevrolet"
+  "рено": "Renault"
+  "мицубиси": "Mitsubishi"
+  "митсубиши": "Mitsubishi"
+  "субару": "Subaru"
+  "сузуки": "Suzuki"
+  "пежо": "Peugeot"
+  "ситроен": "Citroen"
+  "лада": "Lada"
+  "ваз": "Lada"

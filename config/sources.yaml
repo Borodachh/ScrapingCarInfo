@@ -1,0 +1,76 @@
+collectors:
+  drive2:
+    enabled: true
+    rate_limit_rps: 0.5
+    max_pages_per_model: 500
+    categories_filter: ["repair", "maintenance", "breakdown"]
+    years_depth: 5
+    use_proxy: true
+
+  drom:
+    enabled: true
+    rate_limit_rps: 0.33
+    max_reviews_per_model: 1000
+    use_proxy: true
+
+  otzovik:
+    enabled: true
+    rate_limit_rps: 0.5
+    concurrent_requests: 3
+    use_proxy: false
+
+  nhtsa:
+    enabled: true
+    rate_limit_rps: 5
+    year_range: [2015, 2025]
+    use_proxy: false
+
+  telegram:
+    enabled: false
+    channels:
+      - "@kia_owners"
+      - "@hyundai_club_ru"
+      - "@toyota_owners_ru"
+      - "@autoremontru"
+    keywords:
+      - "поломка"
+      - "сломался"
+      - "замена"
+      - "ремонт"
+      - "гарантия"
+      - "дефект"
+      - "отзывная"
+      - "масложор"
+      - "стук"
+      - "течь"
+    history_days: 730
+
+  avito:
+    enabled: false
+    rate_limit_rps: 0.2
+    random_delay: [3, 7]
+    use_proxy: true
+
+  auto_ru:
+    enabled: false
+    use_proxy: true
+
+llm:
+  backend: "openrouter"  # "openrouter" | "ollama"
+
+  openrouter:
+    base_url: "https://openrouter.ai/api/v1/chat/completions"
+    api_key_env: "OPENROUTER_API_KEY"
+    model: "meta-llama/llama-3.1-8b-instruct:free"
+    fallback_model: "google/gemma-2-9b-it:free"
+    max_tokens: 512
+    temperature: 0.1
+    batch_size: 5
+    requests_per_minute: 20
+
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "llama3.1:8b"
+    max_tokens: 512
+    temperature: 0.1
+    batch_size: 3

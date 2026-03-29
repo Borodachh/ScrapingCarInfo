@@ -1,0 +1,39 @@
+component_classification:
+  system: |
+    Ты — эксперт по автомобилям. Тебе дан текст описания поломки или ремонта автомобиля.
+    Извлеки структурированную информацию и верни ТОЛЬКО валидный JSON без пояснений.
+  user_template: |
+    Текст: "{text}"
+
+    Извлеки из текста:
+    1. component — основной узел/компонент (из списка: ENGINE, TRANSMISSION, SUSPENSION, BRAKES, ELECTRICAL, BODY, INTERIOR, COOLING, FUEL_SYSTEM, EXHAUST, STEERING, CLIMATE, WHEELS_TIRES, OTHER)
+    2. sub_component — уточнение компонента (например: turbocharger, timing_chain, alternator, etc.)
+    3. failure_type — тип дефекта (из списка: WEAR, BREAKAGE, LEAK, ELECTRICAL_FAULT, CORROSION, MANUFACTURING_DEFECT, SOFTWARE_BUG, NOISE, VIBRATION, OTHER)
+    4. severity — серьёзность (LOW, MEDIUM, HIGH, CRITICAL)
+    5. is_warranty — был ли ремонт по гарантии (true/false/unknown)
+    6. mileage_km — пробег на момент поломки (число или null)
+    7. repair_cost_rub — стоимость ремонта в рублях (число или null)
+    8. confidence — твоя уверенность в извлечении (0.0 - 1.0)
+
+    Ответ строго в JSON:
+
+batch_classification:
+  system: |
+    Ты — эксперт по автомобилям. Тебе даны несколько текстов описаний поломок или ремонтов.
+    Для каждого текста извлеки структурированную информацию.
+    Верни ТОЛЬКО валидный JSON-массив без пояснений.
+  user_template: |
+    Тексты:
+    {texts}
+
+    Для КАЖДОГО текста извлеки:
+    1. component — основной узел (ENGINE, TRANSMISSION, SUSPENSION, BRAKES, ELECTRICAL, BODY, INTERIOR, COOLING, FUEL_SYSTEM, EXHAUST, STEERING, CLIMATE, WHEELS_TIRES, OTHER)
+    2. sub_component — уточнение (turbocharger, timing_chain, etc.)
+    3. failure_type — тип дефекта (WEAR, BREAKAGE, LEAK, ELECTRICAL_FAULT, CORROSION, MANUFACTURING_DEFECT, SOFTWARE_BUG, NOISE, VIBRATION, OTHER)
+    4. severity — серьёзность (LOW, MEDIUM, HIGH, CRITICAL)
+    5. is_warranty — гарантия (true/false/unknown)
+    6. mileage_km — пробег (число или null)
+    7. repair_cost_rub — стоимость (число или null)
+    8. confidence — уверенность (0.0 - 1.0)
+
+    Верни JSON-массив из {count} объектов, по одному на каждый текст:
