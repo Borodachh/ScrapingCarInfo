@@ -11,6 +11,8 @@ import yaml
 
 from src.collectors.base import BaseCollector
 from src.collectors.nhtsa import NHTSACollector
+from src.collectors.otzovik import OtzovikCollector
+from src.collectors.telegram_collector import TelegramCollector
 from src.utils.logging_config import setup_logging
 from src.utils.proxy_manager import ProxyManager
 from src.utils.rate_limiter import RateLimiter
@@ -20,6 +22,8 @@ SCRAPY_SOURCES = {"drive2", "drom"}
 
 ASYNC_COLLECTORS: dict[str, type[BaseCollector]] = {
     "nhtsa": NHTSACollector,
+    "otzovik": OtzovikCollector,
+    "telegram": TelegramCollector,
 }
 
 
@@ -40,13 +44,21 @@ def run_scrapy_spider(source: str, max_pages: int | None = None) -> None:
 
     process = CrawlerProcess(settings)
 
+    kwargs: dict[str, object] = {}
+    if max_pages:
+        kwargs["max_pages"] = max_pages
+
     if source == "drive2":
         from src.collectors.drive2 import Drive2Spider
 
-        kwargs = {}
-        if max_pages:
-            kwargs["max_pages"] = max_pages
         process.crawl(Drive2Spider, **kwargs)
+    elif source == "drom":
+        from src.collectors.drom import DromSpider
+
+        process.crawl(DromSpider, **kwargs)
+    else:
+        print(f"Unknown Scrapy source: {source}")
+        return
 
     process.start()
 
