@@ -1,6 +1,12 @@
 # Obsidian
 .obsidian/
 
+# Plan
+PLAN.md
+
+# Claude Code
+.claude/
+
 # Environment
 .env
 .venv/
