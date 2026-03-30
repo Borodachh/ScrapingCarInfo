@@ -300,9 +300,10 @@ class LLMClassifier:
                 # Normalize is_warranty field
                 warranty = item.get("is_warranty")
                 if isinstance(warranty, str):
-                    warranty = warranty.lower() in ("true", "yes", "да")
-                elif warranty == "unknown":
-                    warranty = None
+                    if warranty.lower() in ("unknown", "null", "none", ""):
+                        warranty = None
+                    else:
+                        warranty = warranty.lower() in ("true", "yes", "да")
 
                 results.append(ClassificationResult(
                     component=str(item.get("component", "OTHER")).upper(),
